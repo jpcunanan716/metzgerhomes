@@ -1,41 +1,14 @@
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
 import numbersbg from "/src/assets/images/numbersbg.png";
+import CountUp from "../common/CountUp";
 
 export default function Numbers() {
     const stats = [
-        { number: "90+", label: "Clients helped in 2021" },
-        { number: "2.85M", label: "Million in sales all across the board" },
-        { number: "30+", label: "Years of experience" },
-        { number: "100", label: "Residential Sales in 2019", prefix: "TOP " },
+        { number: 90, label: "Clients helped in 2021", suffix: "+" },
+        { number: 2.85, label: "Million in sales all across the board", suffix: "M" },
+        { number: 30, label: "Years of experience", suffix: "+" },
+        { number: 100, label: "Residential Sales in 2019", prefix: "TOP " },
     ];
-
-    const [displayNumbers, setDisplayNumbers] = useState(stats.map(() => ""));
-
-    useEffect(() => {
-        const intervals = stats.map((stat, i) => {
-            let count = 0;
-            const interval = setInterval(() => {
-                count++;
-                const randomValue = Math.floor(Math.random() * 999).toString();
-                setDisplayNumbers((prev) => {
-                    const updated = [...prev];
-                    updated[i] = randomValue;
-                    return updated;
-                });
-                if (count > 15) {
-                    clearInterval(interval);
-                    setDisplayNumbers((prev) => {
-                        const updated = [...prev];
-                        updated[i] = stat.number;
-                        return updated;
-                    });
-                }
-            }, 60);
-            return interval;
-        });
-        return () => intervals.forEach(clearInterval);
-    }, []);
 
     return (
         <section className="relative flex items-center justify-center text-white py-16 sm:py-20 md:py-28 overflow-hidden">
@@ -46,7 +19,7 @@ export default function Numbers() {
                     alt="Background"
                     className="w-full h-full object-cover opacity-20"
                 />
-                <div className="absolute inset-0 bg-neutral-900/60" /> {/* Subtle overlay */}
+                <div className="absolute inset-0 bg-neutral-900/60" />
             </div>
 
             <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 w-full">
@@ -79,7 +52,16 @@ export default function Numbers() {
                         >
                             <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-2">
                                 {item.prefix}
-                                {displayNumbers[i]}
+                                <CountUp
+                                    from={0}
+                                    to={item.number}
+                                    separator=","
+                                    direction="up"
+                                    duration={1.5}
+                                    className="inline count-up-text"
+                                    startWhenVisible={true}
+                                />
+                                {item.suffix}
                             </h3>
                             <p className="text-xs sm:text-sm md:text-base text-gray-300">
                                 {item.label}
